@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجية — رفيق الوعي الرقمي الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE6;
+      --sage: #5B7F6E;
+      --sage-dark: #486758;
+      --sage-light: #E4ECE7;
+      --coral: #D97A66;
+      --coral-dark: #C26552;
+      --coral-light: #F7E8E4;
+      --text: #2D3436;
+      --text-muted: #6E7678;
+      --border: #E6E1D8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow: 0 6px 20px rgba(45, 52, 54, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #E9E4DC;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 12px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      min-height: 820px;
+      background: var(--bg);
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(45, 52, 54, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border: 6px solid #FFFFFF;
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 0; background: var(--bg); }
+      .app-shell {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 20px 92px;
+      animation: fadeIn 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .screen.no-nav { padding-bottom: 28px; }
+    .screen.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1 { font-size: 26px; font-weight: 700; color: var(--text); }
+    h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+    h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+    p.sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .tiny { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 16px;
+    }
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .points-pill {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .role-badge {
+      background: var(--coral-light);
+      color: var(--coral-dark);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: var(--sage-dark); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: var(--coral-dark); }
+    .btn-soft { background: var(--surface-soft); color: var(--text); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 11px; width: auto; }
+    .btn-link {
+      background: none; border: none; color: var(--text-muted);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 8px; text-decoration: underline; text-underline-offset: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(230, 225, 216, 0.7);
+    }
+    .card-sage { background: var(--sage-light); border-color: transparent; }
+    .card-coral { background: var(--coral-light); border-color: transparent; }
+    .card-soft { background: var(--surface-soft); border-color: transparent; box-shadow: none; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Inputs & Choices */
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus { border-color: var(--sage); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .chip.active-sage { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .chip.active-coral { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+    .ages { display: flex; gap: 6px; justify-content: space-between; }
+    .age-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .age-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .pin-boxes { display: flex; gap: 10px; justify-content: center; direction: ltr; }
+    .pin-box {
+      width: 48px; height: 50px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Segmented Tabs */
+    .segmented {
+      display: flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      margin: 14px 0;
+    }
+    .segmented button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .segmented button.active { background: var(--sage); color: #fff; }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #CFCAC0; border-radius: 24px; transition: .2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 18px; width: 18px;
+      right: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s;
+    }
+    .switch input:checked + .slider { background: var(--sage); }
+    .switch input:checked + .slider:before { transform: translateX(-20px); }
+
+    /* Badges & Progress */
+    .pts-tag {
+      display: inline-block;
+      background: rgba(91, 127, 110, 0.14);
+      color: var(--sage-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+    .pts-tag.coral { background: rgba(217, 122, 102, 0.18); color: var(--coral-dark); }
+    .progress-bar {
+      width: 100%; height: 10px; border-radius: 99px;
+      background: rgba(255,255,255,0.7); overflow: hidden; margin: 10px 0 6px;
+    }
+    .progress-fill { height: 100%; background: var(--sage); border-radius: 99px; transition: width 0.3s; }
+
+    /* Avatars */
+    .avatar-row { display: flex; gap: 14px; justify-content: center; margin: 10px 0; }
+    .member { text-align: center; font-size: 12px; font-weight: 600; color: var(--text); }
+    .member-circle {
+      width: 50px; height: 50px; border-radius: 50%;
+      margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700; border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+    .c-coral { background: var(--coral); color: #fff; }
+    .c-sage { background: var(--sage); color: #fff; }
+    .c-soft { background: var(--coral-light); color: var(--coral-dark); }
+    .c-gray { background: var(--surface-soft); color: var(--text-muted); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 72px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: none;
+      align-items: center;
+      justify-content: space-around;
+      padding: 6px 8px 10px;
+      z-index: 20;
+    }
+    .bottom-nav.show { display: flex; }
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      position: relative;
+    }
+    .nav-item .ico { font-size: 19px; line-height: 1; }
+    .nav-item.active { color: var(--sage); font-weight: 700; }
+    .nav-dot {
+      position: absolute; top: 2px; left: 10px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--coral); display: none;
+    }
+    .nav-dot.show { display: block; }
+
+    /* Modal / Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    .logo-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); margin-left: 5px; }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="app-shell">
+
+  <!-- 1. WELCOME SCREEN -->
+  <section class="screen no-nav active" id="scr-welcome" style="justify-content: space-between; text-align: center;">
+    <div class="logo-wrap">
+      <svg width="78" height="78" viewBox="0 0 100 100" fill="none" aria-label="شعار سجية">
+        <path d="M50 8L18 22V48C18 68 32 84 50 92C68 84 82 68 82 48V22L50 8Z" fill="#5B7F6E" opacity="0.16"/>
+        <path d="M50 14L24 25V47C24 64 35 78 50 85C65 78 76 64 76 47V25L50 14Z" stroke="#5B7F6E" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="57" cy="39" r="8" fill="#D97A66"/>
+        <path d="M36 62C42 52 54 50 64 56C68 58 67 66 60 68C51 71 42 69 36 62Z" fill="#D97A66"/>
+        <path d="M32 68C40 77 60 77 68 68" stroke="#5B7F6E" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h1 style="font-size: 32px; color: var(--sage-dark);">سجية</h1>
+      <p class="sub" style="font-size: 14px;">وعيك هو درعك الأول في العالم الرقمي</p>
+    </div>
+
+    <div style="margin: 18px 0;">
+      <div style="width: 190px; height: 190px; margin: 0 auto; border-radius: 50%; background: var(--sage-light); display:flex; align-items:center; justify-content:center;">
+        <svg width="130" height="130" viewBox="0 0 120 120" fill="none">
+          <path d="M60 12L20 28V56C20 82 38 100 60 108C82 100 100 82 100 56V28L60 12Z" fill="#5B7F6E" opacity="0.24"/>
+          <circle cx="60" cy="48" r="18" fill="#F2C6A0"/>
+          <path d="M43 44C44 31 76 31 77 44C72 36 48 36 43 44Z" fill="#3D312E"/>
+          <circle cx="54" cy="49" r="2.2" fill="#2D3436"/>
+          <circle cx="66" cy="49" r="2.2" fill="#2D3436"/>
+          <path d="M56 56Q60 59 64 56" stroke="#A65E4E" stroke-width="2" stroke-linecap="round"/>
+          <path d="M36 92C36 74 46 66 60 66C74 66 84 74 84 92H36Z" fill="#D97A66"/>
+          <rect x="40" y="75" width="40" height="26" rx="5" fill="#FFFFFF" stroke="#5B7F6E" stroke-width="3"/>
+          <rect x="44" y="79" width="32" height="18" rx="3" fill="#E4ECE7"/>
+        </svg>
+      </div>
+      <h2 style="margin-top: 16px;">من أنت؟</h2>
+      <p class="sub">مرحبا بك، اختر كيف تبدأ:</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <button class="btn btn-sage" onclick="go('scr-child-setup')">أنا طفل (6-12 سنة)</button>
+      <button class="btn btn-coral" onclick="go('scr-parent-setup-1')">أنا ولي أمر</button>
+      <button class="btn-link" onclick="go('scr-teen-setup')">أنا أكبر من 12 عام</button>
+      <p class="tiny" style="margin-top: 6px;">خصوصية تامة • معالجة محلية بدون سجلات</p>
+    </div>
+  </section>
+
+  <!-- 2. CHILD ONBOARDING -->
+  <section class="screen no-nav" id="scr-child-setup">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('scr-welcome')">→</button>
+      <h3>سجية</h3>
+      <div style="width:36px;"></div>
+    </div>
+    <h2>لنجهز مساحتك</h2>
+    <p class="sub" style="margin-bottom: 18px;">أخبرنا عنك لتبدأ رحلتك الممتعة ✨</p>
+
+    <div class="field">
+      <label>الاسم</label>
+      <input class="input" id="child-name-input" placeholder="مثال: فارس أو سارة" value="سارة" />
+    </div>
+
+    <div class="field">
+      <label>هل أنت؟</label>
+      <div class="grid-2">
+        <button class="chip" id="gender-boy" onclick="selectGender('boy')">بطل</button>
+        <button class="chip active-coral" id="gender-girl" onclick="selectGender('girl')">بطلة</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>عمرك</label>
+      <div class="ages" id="child-ages">
+        <button class="age-btn" onclick="selectAge(this)">6</button>
+        <button class="age-btn" onclick="selectAge(this)">7</button>
+        <button class="age-btn active" onclick="selectAge(this)">8</button>
+        <button class="age-btn" onclick="selectAge(this)">9</button>
+        <button class="age-btn" onclick="selectAge(this)">10</button>
+        <button class="age-btn" onclick="selectAge(this)">11</button>
+        <button class="age-btn" onclick="selectAge(this)">12</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>اختر شخصيتك</label>
+      <div class="avatar-row">
+        <div class="member-circle c-soft" style="cursor:pointer; border-color: var(--sage);" onclick="pickAvatar(this)">👧</div>
+        <div class="member-circle c-sage" style="cursor:pointer;" onclick="pickAvatar(this)">👦</div>
+        <div class="member-circle c-coral" style="cursor:pointer;" onclick="pickAvatar(this)">🦊</div>
+        <div class="member-circle c-gray" style="cursor:pointer;" onclick="pickAvatar(this)">🐼</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>رمز الربط من ولي الأمر</label>
+      <div class="pin-boxes">
+        <input class="pin-box" maxlength="1" value="4" />
+        <input class="pin-box" maxlength="1" value="8" />
+        <input class="pin-box" maxlength="1" value="6" />
+        <input class="pin-box" maxlength="1" value="9" />
+      </div>
+      <p class="tiny" style="margin-top:6px;">اطلب الرمز المكون من 4 أرقام من ولي أمرك</p>
+    </div>
+
+    <button class="btn btn-sage" onclick="startChild()" style="margin-top:auto;">ابدأ رحلتي في سجية ✨</button>
+    <p class="tiny" style="margin-top:8px;">خصوصية تامة • بياناتك داخل جهازك فقط</p>
+  </section>
+
+  <!-- 3. PARENT ONBOARDING STEP 1 -->
+  <section class="screen no-nav" id="scr-parent-setup-1">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('scr-welcome')">→</button>
+      <span class="role-badge">خطوة 1 من 2</span>
+      <div style="width:36px;"></div>
+    </div>
+    <h2>إعداد حساب ولي الأمر</h2>
+    <p class="sub" style="margin-bottom: 16px;">خطوات بسيطة لبناء جسر الثقة مع طفلك</p>
+
+    <div class="field">
+      <label>الاسم وصلة القرابة</label>
+      <input class="input" placeholder="الاسم الثلاثي..." value="أم سارة" style="margin-bottom:8px;" />
+      <div class="chips">
+        <button class="chip active-coral" onclick="toggleSingleChip(this,'coral')">الأم</button>
+        <button class="chip" onclick="toggleSingleChip(this,'coral')">الأب</button>
+        <button class="chip" onclick="toggleSingleChip(this,'coral')">ولي الأمر</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تأكيد عمر الطفل من (6-12 سنة)</label>
+      <div class="ages">
+        <button class="age-btn" onclick="selectAge(this)">6</button>
+        <button class="age-btn" onclick="selectAge(this)">7</button>
+        <button class="age-btn active" onclick="selectAge(this)">8</button>
+        <button class="age-btn" onclick="selectAge(this)">9</button>
+        <button class="age-btn" onclick="selectAge(this)">10</button>
+        <button class="age-btn" onclick="selectAge(this)">11</button>
+        <button class="age-btn" onclick="selectAge(this)">12</button>
+      </div>
+      <p class="tiny" style="text-align:right; margin-top:4px;">مرتبط بهوية الطفل لضمان الملاءمة والتوجيه الصحيح</p>
+    </div>
+
+    <div class="field">
+      <label>فريق التشجيع والمهام</label>
+      <div class="chips">
+        <button class="chip active-sage" onclick="this.classList.toggle('active-sage')">الأم</button>
+        <button class="chip active-sage" onclick="this.classList.toggle('active-sage')">الأب</button>
+        <button class="chip" onclick="this.classList.toggle('active-sage')">الأخت الأكبر</button>
+        <button class="chip" onclick="this.classList.toggle('active-sage')">الجد / الجدة</button>
+        <button class="chip" onclick="toast('تم فتح نافذة إضافة مشجع من الأسرة')">+ إضافة مشجع</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>رمز حماية التطبيق من الحذف (PIN)</label>
+      <div class="pin-boxes">
+        <input class="pin-box" maxlength="1" type="password" value="1" />
+        <input class="pin-box" maxlength="1" type="password" value="2" />
+        <input class="pin-box" maxlength="1" type="password" value="3" />
+        <input class="pin-box" maxlength="1" type="password" value="4" />
+      </div>
+      <p class="tiny" style="margin-top:6px;">لمراجعة محاولة الحذف وفتح حوار هادئ مع الطفل</p>
+    </div>
+
+    <div class="card card-sage" style="text-align:center;">
+      <p class="sub" style="font-weight:700; color:var(--sage-dark);">رمز ربط جهاز الطفل</p>
+      <div style="font-size:28px; font-weight:700; letter-spacing:10px; margin:6px 0; direction:ltr; color:var(--text);">4 8 6 9</div>
+      <p class="tiny">أدخل هذا الرمز في تطبيق طفلك لإتمام الربط</p>
+    </div>
+
+    <button class="btn btn-coral" onclick="go('scr-parent-setup-2')">إكمال الإعداد والربط</button>
+  </section>
+
+  <!-- 4. PARENT ONBOARDING STEP 2 -->
+  <section class="screen no-nav" id="scr-parent-setup-2">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('scr-parent-setup-1')">→</button>
+      <span class="role-badge">خطوة 2 من 2</span>
+      <div style="width:36px;"></div>
+    </div>
+    <h2>تفضيلات الحماية والربط</h2>
+    <p class="sub" style="margin-bottom: 18px;">اضبط أسلوب التنبيهات وتأكد من نجاح الربط</p>
+
+    <div class="card card-sage row">
+      <div>
+        <h3 style="color:var(--sage-dark);">✓ تم ربط جهاز الطفل بنجاح</h3>
+        <p class="sub">الاسم: سارة • 8 سنوات</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px;">أوقات النوم</h3>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="card-soft" style="padding:10px; border-radius:12px; text-align:center;">
+          <p class="tiny">البداية</p>
+          <strong>🌙 9:00 م</strong>
+        </div>
+        <div class="card-soft" style="padding:10px; border-radius:12px; text-align:center;">
+          <p class="tiny">النهاية</p>
+          <strong>☀️ 5:00 ص</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>التنبيهات</h3>
+        <p class="sub">تصل تنبيهات الخطر العاجل فقط مع إرشاد كيف تتصرف الآن؟</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>التقرير الأسبوعي الإيجابي</h3>
+        <p class="sub">ملخص أسبوعي يبرز ذكاء طفلك ومواقفه الواعية</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <button class="btn btn-coral" onclick="startParent()" style="margin-top:auto;">دخول إلى لوحة ولي الأمر</button>
+  </section>
+
+  <!-- 5. INDEPENDENT 12+ ONBOARDING -->
+  <section class="screen no-nav" id="scr-teen-setup">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('scr-welcome')">→</button>
+      <span class="points-pill">اختياري • مستقل</span>
+      <div style="width:36px;"></div>
+    </div>
+    <h2>إعداد مساحتك الخاصة</h2>
+    <p class="sub" style="margin-bottom: 18px;">تجربة وعي مستقلة دون رقابة إجبارية</p>
+
+    <div class="field">
+      <label>الاسم</label>
+      <input class="input" placeholder="اكتب اسمك" />
+    </div>
+
+    <div class="field">
+      <label>الفئة العمرية</label>
+      <div class="grid-2">
+        <button class="chip active-sage" onclick="toggleSingleChip(this,'sage')">13-15 سنة</button>
+        <button class="chip" onclick="toggleSingleChip(this,'sage')">+16 سنة</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>اهتماماتك الرقمية</label>
+      <div class="chips">
+        <button class="chip active-coral" onclick="this.classList.toggle('active-coral')">تصفية المحتوى</button>
+        <button class="chip active-coral" onclick="this.classList.toggle('active-coral')">الخصوصية</button>
+        <button class="chip" onclick="this.classList.toggle('active-coral')">مواجهة التنمر</button>
+      </div>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>شريك تشجيع (اختياري)</h3>
+        <p class="sub">تفعيل اختياري لمشاركة المهام التحفيزية فقط، خصوصيتك محفوظة</p>
+      </div>
+      <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+    </div>
+
+    <div class="field">
+      <label>اختر رمزك التعبيري</label>
+      <div class="avatar-row">
+        <div class="member-circle c-soft">✨</div>
+        <div class="member-circle c-sage">🌿</div>
+        <div class="member-circle c-coral">🛡️</div>
+        <div class="member-circle c-gray">⭐</div>
+      </div>
+    </div>
+
+    <button class="btn btn-sage" onclick="toast('تم تفعيل مساحتك المستقلة بنجاح'); startChild();" style="margin-top:auto;">ابدأ رحلتي المستقلة ✨</button>
+  </section>
+
+  <!-- 6. CHILD HOME -->
+  <section class="screen" id="scr-child-home">
+    <div class="topbar">
+      <div class="topbar-right">
+        <div class="avatar-sm" id="child-avatar-top">س</div>
+        <span style="font-weight:700; font-size:14px;" id="child-name-top">سارة</span>
+      </div>
+      <span class="points-pill"><span class="js-points">120</span> نقطة وعي ✨</span>
+    </div>
+
+    <h2 style="margin-bottom: 12px;">مهامك والوعي اليومي</h2>
+
+    <div class="card card-sage" style="text-align:center;">
+      <div style="font-size:40px; margin-bottom:6px;">🪞</div>
+      <h3 style="font-size:17px; color:var(--sage-dark);">مرآة الوعي اليومي</h3>
+      <p class="sub" style="margin:6px 0 12px;">تخطيت 3 مواقف غير مناسبة بنفسك اليوم</p>
+      <button class="btn btn-sage btn-sm" onclick="goChildTab('scr-child-achievements')">شاهد تقدمك</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-coral" style="margin-bottom:0; cursor:pointer;" onclick="toast('بدأت محاكاة موقف: كيف ترد على رسالة تنمر؟')">
+        <span class="pts-tag coral">+20 نقطة</span>
+        <h3 style="margin:8px 0 4px;">محاكاة المواقف</h3>
+        <p class="sub" style="font-size:12px;">تعلم كيف تتعامل مع التنمر والمحتوى غير المناسب</p>
+      </div>
+      <div class="card" style="margin-bottom:0; cursor:pointer;" onclick="goChildTab('scr-child-stories')">
+        <span class="pts-tag">+20 نقطة</span>
+        <h3 style="margin:8px 0 4px;">تحدي الفطنة والهوية</h3>
+        <p class="sub" style="font-size:12px;">قصص ومواقف لتعزيز قيمك وأصالتك</p>
+      </div>
+    </div>
+
+    <div class="card card-coral row">
+      <div>
+        <h3>🎙️ احك ما لعبته اليوم</h3>
+        <p class="sub">سجل بصوتك أو اكتب ما شاهدته لتكسب مكافأة صراحة</p>
+      </div>
+      <button class="btn btn-coral btn-sm" onclick="toast('تم تفعيل التسجيل الصوتي محليا داخل جهازك')">تحدث الآن</button>
+    </div>
+
+    <button class="btn btn-soft btn-sm" style="margin-top:6px; align-self:center;" onclick="startParent()">التبديل لمعاينة واجهة ولي الأمر</button>
+  </section>
+
+  <!-- 7 & 8. CHILD STORIES & GAMES -->
+  <section class="screen" id="scr-child-stories">
+    <div class="topbar">
+      <div class="topbar-right">
+        <div class="avatar-sm">س</div>
+        <span style="font-weight:700; font-size:14px;">سارة</span>
+      </div>
+      <span class="points-pill"><span class="js-points">120</span> نقطة وعي ✨</span>
+    </div>
+
+    <h2>قصصي وألعابي التفاعلية</h2>
+    <p class="sub">اقرأ، استمع، والعب لتتعلم الفطنة</p>
+
+    <div class="segmented">
+      <button id="seg-stories" class="active" onclick="switchMediaTab('stories')">قصصي</button>
+      <button id="seg-games" onclick="switchMediaTab('games')">ألعابي</button>
+    </div>
+
+    <div id="tab-stories">
+      <div class="card card-sage" style="text-align:center;">
+        <span class="pts-tag" style="margin-bottom:8px;">قصة اليوم المميزة</span>
+        <h3 style="font-size:17px;">تحدي الفطنة والهوية</h3>
+        <p class="sub" style="margin:6px 0 12px;">كيف يتصرف بطلنا عندما يرى سلوكا غريبا على الشاشة؟</p>
+        <div class="grid-2" style="margin-bottom:0;">
+          <button class="btn btn-coral btn-sm" style="width:100%;" onclick="toast('جاري تشغيل القصة صوتيا...')">🔊 استمع صوتيا</button>
+          <button class="btn btn-sage btn-sm" style="width:100%;" onclick="addPoints(20, 'أنهيت قراءة القصة! +20 نقطة وعي')">اقرأ القصة</button>
+        </div>
+      </div>
+
+      <h3 style="margin: 12px 0 8px;">المزيد من القصص</h3>
+      <div class="card row">
+        <div>
+          <h3>كلمة لا تليق بي</h3>
+          <p class="sub">كيف تحمي لسانك من الألفاظ الدخيلة؟</p>
+        </div>
+        <span class="pts-tag" style="cursor:pointer;" onclick="addPoints(15, 'أحسنت! +15 نقطة وعي')">+15 نقطة</span>
+      </div>
+      <div class="card row">
+        <div>
+          <h3>لماذا لا نقلد كل ما نراه؟</h3>
+          <p class="sub">قصة عن التنمر، الفطنة، والاعتزاز بقيمنا</p>
+        </div>
+        <span class="pts-tag" style="cursor:pointer;" onclick="addPoints(15, 'أحسنت! +15 نقطة وعي')">+15 نقطة</span>
+      </div>
+    </div>
+
+    <div id="tab-games" style="display:none;">
+      <div class="card card-sage" style="text-align:center;">
+        <span class="pts-tag" style="margin-bottom:8px;">لعبة اليوم</span>
+        <div style="font-size:44px; margin:4px 0;">🛡️</div>
+        <h3 style="font-size:17px;">لعبة درع الهوية</h3>
+        <p class="sub" style="margin:6px 0 12px;">اختر التصرف الذي يعبر عن قيمك وأصالتك</p>
+        <button class="btn btn-coral btn-sm" onclick="addPoints(25, 'رائع! ربحت درع الهوية +25 نقطة')">العب الآن</button>
+      </div>
+
+      <h3 style="margin: 12px 0 8px;">ألعاب الوعي والتحدي</h3>
+      <div class="card row">
+        <div>
+          <h3>لعبة درع الهوية</h3>
+          <p class="sub">اختر التصرف الذي يعبر عن قيمك</p>
+        </div>
+        <span class="pts-tag">+25 نقطة</span>
+      </div>
+      <div class="card row">
+        <div>
+          <h3>متاهة الخصوصية والأمان</h3>
+          <p class="sub">الوصول لبر الأمان وحماية معلوماتك</p>
+        </div>
+        <span class="pts-tag" style="cursor:pointer;" onclick="addPoints(25, 'وصلت لبر الأمان! +25 نقطة')">+25 نقطة</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CHILD TASKS -->
+  <section class="screen" id="scr-child-tasks">
+    <div class="topbar">
+      <div class="topbar-right">
+        <div class="avatar-sm">س</div>
+        <span style="font-weight:700; font-size:14px;">سارة</span>
+      </div>
+      <span class="points-pill"><span class="js-points">120</span> نقطة وعي ✨</span>
+    </div>
+
+    <h2>مهامي والتشجيع اليومي</h2>
+    <p class="sub">مهمات من أسرتك لتكسب نقاط الوعي</p>
+
+    <div class="card card-soft" style="margin-top:12px;">
+      <h3 style="margin-bottom:8px; font-size:13px;">فريق التشجيع</h3>
+      <div class="avatar-row" style="justify-content:flex-start; gap:18px; margin:0;">
+        <div class="member"><div class="member-circle c-coral">م</div>ماما</div>
+        <div class="member"><div class="member-circle c-sage">ب</div>بابا</div>
+        <div class="member"><div class="member-circle c-soft">أ</div>الأخت الأكبر</div>
+      </div>
+    </div>
+
+    <div id="child-tasks-list"></div>
+    <p class="tiny" style="margin-top:6px;">بعد الضغط على أنجزتها يتحول الزر إلى شارة بانتظار تصفيق ماما / بابا لك</p>
+  </section>
+
+  <!-- 10. CHILD ACHIEVEMENTS -->
+  <section class="screen" id="scr-child-achievements">
+    <div class="topbar">
+      <div class="topbar-right">
+        <div class="avatar-sm">س</div>
+        <span style="font-weight:700; font-size:14px;">سارة</span>
+      </div>
+      <span class="points-pill"><span class="js-points">120</span> نقطة وعي ✨</span>
+    </div>
+
+    <h2 style="margin-bottom:12px;">إنجازاتي ونقاط الوعي</h2>
+
+    <div class="card card-sage" style="text-align:center;">
+      <p class="sub">رصيدك الحالي</p>
+      <div style="font-size:32px; font-weight:700; color:var(--sage-dark); margin:4px 0;">
+        <span class="js-points">120</span> نقطة وعي ✨
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="ach-progress" style="width:72%;"></div></div>
+      <p class="sub" style="font-size:12px;">ممتاز! أنت في طريقك لوسام الفطنة ✨</p>
+    </div>
+
+    <h3 style="margin:12px 0 8px;">أوسمتي</h3>
+    <div class="grid-3">
+      <div class="card" style="text-align:center; padding:12px 6px; margin:0;">
+        <div style="font-size:26px;">🌟</div>
+        <p style="font-size:11px; font-weight:700; margin-top:4px;">وسام الفطنة</p>
+      </div>
+      <div class="card" style="text-align:center; padding:12px 6px; margin:0;">
+        <div style="font-size:26px;">💬</div>
+        <p style="font-size:11px; font-weight:700; margin-top:4px;">وسام الصراحة</p>
+      </div>
+      <div class="card" style="text-align:center; padding:12px 6px; margin:0;">
+        <div style="font-size:26px;">🔒</div>
+        <p style="font-size:11px; font-weight:700; margin-top:4px;">حامي الخصوصية</p>
+      </div>
+    </div>
+
+    <h3 style="margin:12px 0 8px;">مكافآت عائلية</h3>
+    <div class="card card-coral row">
+      <div>
+        <h3>وقت لعب إضافي (30 دقيقة)</h3>
+        <p class="sub">استبدل 100 نقطة بمكافأة ترفيهية</p>
+      </div>
+      <button class="btn btn-coral btn-sm" onclick="redeemReward()">استبدال النقاط</button>
+    </div>
+  </section>
+
+  <!-- 11. CHILD SETTINGS -->
+  <section class="screen" id="scr-child-settings">
+    <div class="topbar">
+      <div class="topbar-right">
+        <div class="avatar-sm">س</div>
+        <span style="font-weight:700; font-size:14px;">سارة</span>
+      </div>
+      <span class="points-pill"><span class="js-points">120</span> نقطة وعي ✨</span>
+    </div>
+
+    <h2>الإعدادات والخصوصية</h2>
+    <p class="sub" style="margin-bottom:14px;">معالجة محلية داخل جهازك • خصوصية كاملة</p>
+
+    <div class="card card-sage row">
+      <div>
+        <h3 style="color:var(--sage-dark);">حماية • نشط ومحمي</h3>
+        <p class="sub">بياناتك لا تغادر هاتفك</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>القراءة الصوتية والمحادثة</h3>
+        <p class="sub">سماع الكلام المكتوب صوتيا والتحدث بدل الكتابة</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>الداعمون وفريق التشجيع</h3>
+        <p class="sub">الأم، الأب، الأخت الأكبر (3)</p>
+      </div>
+      <span style="color:var(--text-muted);">‹</span>
+    </div>
+
+    <div class="card row">
+      <div>
+        <h3>حالة التفعيل والارتباط</h3>
+        <p class="sub">تطبيق الطفل مرتبط بلوحة الأهل بنجاح</p>
+      </div>
+      <span class="pts-tag"><span class="status-dot"></span>متصل</span>
+    </div>
+
+    <button class="btn btn-soft" style="margin-top:8px;" onclick="startParent()">الانتقال إلى لوحة ولي الأمر</button>
+    <button class="btn btn-outline" style="margin-top:8px;" onclick="go('scr-welcome')">العودة لشاشة البداية</button>
+  </section>
+
+  <!-- 12. PARENT HOME -->
+  <section class="screen" id="scr-parent-home">
+    <div class="topbar">
+      <div class="topbar-right">
+        <span class="role-badge">لوحة ولي الأمر</span>
+      </div>
+      <span style="font-size:13px; font-weight:700;">أم سارة</span>
+    </div>
+
+    <div class="card card-coral">
+      <h3 style="font-size:16px; color:var(--coral-dark); margin-bottom:6px;">💡 كيف تتصرف الآن؟</h3>
+      <ul style="font-size:13px; color:var(--text); padding-right:18px; line-height:1.8; margin-bottom:10px;">
+        <li>ماذا حدث ببساطة؟</li>
+        <li>لماذا لا تنفعل الآن؟</li>
+        <li>ماذا تقول لطفلك بالضبط؟</li>
+      </ul>
+      <button class="btn btn-coral btn-sm" style="width:100%;" onclick="goParentTab('scr-parent-guidance')">عرض التوجيه الكامل</button>
+    </div>
+
+    <div class="card card-sage">
+      <h3 style="color:var(--sage-dark); margin-bottom:4px;">التقرير الأسبوعي الإيجابي</h3>
+      <p style="font-weight:700; font-size:14px; margin-bottom:4px;">فخورين بوعي طفلك!</p>
+      <p class="sub">أظهر طفلك قرارات واعية ومميزة هذا الأسبوع في تمييز المحتوى وتجنب السلوكيات غير المناسبة.</p>
+      <div class="row" style="margin-top:10px; font-size:12px; font-weight:700; color:var(--sage-dark);">
+        <span>مواقف واعية: 8</span>
+        <span>تفاعل إيجابي: 95%</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="text-align:center; cursor:pointer; margin:0;" onclick="goParentTab('scr-parent-guidance')">
+        <div style="font-size:22px;">📘</div>
+        <h3 style="margin-top:4px; font-size:13px;">محتوى توعوي للأهل</h3>
+      </div>
+      <div class="card" style="text-align:center; cursor:pointer; margin:0;" onclick="toast('تم إرسال تذكير لطيف لوقت النوم إلى جهاز سارة')">
+        <div style="font-size:22px;">🌙</div>
+        <h3 style="margin-top:4px; font-size:13px;">تذكير وقت النوم</h3>
+      </div>
+    </div>
+
+    <button class="btn btn-sage" onclick="goParentTab('scr-parent-tasks')">إدارة فريق التشجيع والمهام</button>
+    <button class="btn btn-soft btn-sm" style="margin-top:10px; align-self:center;" onclick="startChild()">التبديل لمعاينة واجهة الطفل</button>
+  </section>
+
+  <!-- 13. PARENT TASKS CONFIRMATION -->
+  <section class="screen" id="scr-parent-tasks">
+    <div class="topbar">
+      <span class="role-badge">لوحة ولي الأمر</span>
+      <span style="font-size:13px; font-weight:700;">أم سارة</span>
+    </div>
+
+    <h2>تأكيد وإدارة المهام</h2>
+    <p class="sub" style="margin-bottom:14px;">تأكيد إنجاز المهام وإرسال مهام جديدة</p>
+
+    <h3 style="margin-bottom:8px;">طلبات تأكيد الإنجاز من طفلك</h3>
+    <div id="parent-requests-list"></div>
+
+    <div class="card card-soft" style="margin-top:12px;">
+      <h3>+ إرسال مهمة جديدة</h3>
+      <p class="sub" style="margin:4px 0 10px;">اختر مهمة تربوية أو اكتب مهمة جديدة لطفلك</p>
+      <div class="row">
+        <input class="input" id="new-task-input" placeholder="مثال: ترتيب الغرفة قبل المغرب" />
+        <button class="btn btn-coral btn-sm" onclick="addNewTask()">إرسال</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:4px;">
+      <h3 style="margin-bottom:8px;">فريق التشجيع والداعمين</h3>
+      <div class="avatar-row" style="justify-content:flex-start; gap:14px; margin:0;">
+        <div class="member"><div class="member-circle c-coral">م</div>الأم (أنت)</div>
+        <div class="member"><div class="member-circle c-sage">ب</div>الأب</div>
+        <div class="member"><div class="member-circle c-soft">أ</div>الأخت الأكبر</div>
+        <div class="member" style="cursor:pointer;" onclick="toast('إضافة مشجع جديد من الأسرة')"><div class="member-circle c-gray">+</div>إضافة مشجع</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. PARENT REPORTS -->
+  <section class="screen" id="scr-parent-reports">
+    <div class="topbar">
+      <span class="role-badge">لوحة ولي الأمر</span>
+      <span style="font-size:13px; font-weight:700;">أم سارة</span>
+    </div>
+
+    <h2>التقارير الإيجابية</h2>
+    <p class="sub" style="margin-bottom:14px;">ملخص وعي طفلك الأسبوعي</p>
+
+    <div class="card card-sage" style="text-align:center;">
+      <p class="sub" style="font-weight:700;">نمو الوعي الرقمي</p>
+      <div style="font-size:38px; font-weight:700; color:var(--sage-dark); margin:2px 0;">95%</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div>
+      <p class="sub" style="font-weight:700; color:var(--sage-dark);">8 مواقف واعية • 95% تفاعل إيجابي</p>
+      <p class="tiny" style="margin-top:4px;">طفلك يظهر تمييزا ذاتيا متزايدا للمحتوى الآمن ✨</p>
+    </div>
+
+    <h3 style="margin:12px 0 8px;">أبرز مواقف الوعي هذا الأسبوع</h3>
+    <div class="card row">
+      <div>
+        <h3>تخطى 3 مقاطع غير مناسبة بنفسه</h3>
+        <p class="sub">أظهر فطنة عالية وتوقف ذاتيا قبل التفاعل</p>
+      </div>
+      <span class="pts-tag">+25 نقطة</span>
+    </div>
+    <div class="card row">
+      <div>
+        <h3>شارك ما شاهده ولعبه</h3>
+        <p class="sub">تحدث عن نشاطه بثقة مع سجية وأسرته</p>
+      </div>
+      <span class="pts-tag">+20 نقطة</span>
+    </div>
+    <div class="card row">
+      <div>
+        <h3>أتم قصة تحدي الفطنة والهوية</h3>
+        <p class="sub">تعلم قيم الاعتزاز بقيمه وثقافته</p>
+      </div>
+      <span class="pts-tag">+20 نقطة</span>
+    </div>
+    <p class="tiny" style="margin-top:8px;">جميع التقارير تركز على الإيجابيات لتعزيز ثقة الطفل بنفسه وأسرته</p>
+  </section>
+
+  <!-- 15. PARENT GUIDANCE -->
+  <section class="screen" id="scr-parent-guidance">
+    <div class="topbar">
+      <span class="role-badge">لوحة ولي الأمر</span>
+      <span style="font-size:13px; font-weight:700;">أم سارة</span>
+    </div>
+
+    <h2>التوجيه والوعي</h2>
+    <p class="sub" style="margin-bottom:14px;">كيف توازن بين الحماية وبناء الثقة؟</p>
+
+    <div class="card card-coral">
+      <h3 style="color:var(--coral-dark); margin-bottom:6px;">كيف تتصرف الآن؟</h3>
+      <ul style="font-size:13px; padding-right:18px; line-height:1.8; margin-bottom:10px;">
+        <li>ماذا حدث ببساطة؟</li>
+        <li>لماذا لا تنفعل الآن؟</li>
+        <li>ماذا تقول لطفلك بالضبط؟</li>
+      </ul>
+      <button class="btn btn-coral btn-sm" onclick="toast('الدليل الكامل يركز على الحوار الهادئ وبناء الأمان النفسي')">اقرأ الدليل الكامل</button>
+    </div>
+
+    <h3 style="margin:12px 0 8px;">مقالات</h3>
+    <div class="card">
+      <h3>كيف تفتح حوارا هادئا مع طفلك؟</h3>
+      <p class="sub">خطوات عملية لكسب ثقة طفلك بعد أي موقف رقمي</p>
+    </div>
+    <div class="card">
+      <h3>أضرار المنع القسري والبديل الذكي</h3>
+      <p class="sub">لماذا يفشل الحجب وكيف تبني الرقابة الذاتية؟</p>
+    </div>
+
+    <div class="card card-sage" style="text-align:center;">
+      <strong style="color:var(--sage-dark);">حماية تبني الثقة لا الخوف</strong>
+    </div>
+  </section>
+
+  <!-- 16. PARENT SETTINGS -->
+  <section class="screen" id="scr-parent-settings">
+    <div class="topbar">
+      <span class="role-badge">لوحة ولي الأمر</span>
+      <span class="pts-tag"><span class="status-dot"></span>مرتبط بنجاح</span>
+    </div>
+
+    <h2 style="margin-bottom:14px;">إعدادات ولي الأمر</h2>
+
+    <div class="card row">
+      <div>
+        <h3>ملف الطفل والعمر</h3>
+        <p class="sub">ضبط الفئة العمرية 6-12 سنة</p>
+      </div>
+      <span>‹</span>
+    </div>
+    <div class="card row" style="cursor:pointer;" onclick="goParentTab('scr-parent-tasks')">
+      <div>
+        <h3>إدارة فريق التشجيع والمهام</h3>
+        <p class="sub">الأم، الأب، الأخت الأكبر</p>
+      </div>
+      <span>‹</span>
+    </div>
+    <div class="card row">
+      <div>
+        <h3>التنبيهات العاجلة</h3>
+        <p class="sub">إشعار فوري عند الخطر</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+    <div class="card row">
+      <div>
+        <h3>أوقات الهدوء والنوم</h3>
+        <p class="sub">إرسال تذكير لإطفاء الجهاز</p>
+      </div>
+      <span>‹</span>
+    </div>
+    <div class="card row">
+      <div>
+        <h3>رمز حماية الحذف</h3>
+        <p class="sub">رمز لحماية التطبيق من الحذف</p>
+      </div>
+      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="card card-sage" style="text-align:center;">
+      <strong style="color:var(--sage-dark);">خصوصية تامة</strong>
+      <p class="sub">جميع البيانات تعالج محليا داخل جهاز الطفل</p>
+    </div>
+
+    <button class="btn btn-outline" onclick="go('scr-welcome')">العودة لشاشة البداية</button>
+  </section>
+
+  <!-- CHILD BOTTOM NAV -->
+  <nav class="bottom-nav" id="nav-child">
+    <button class="nav-item active" data-target="scr-child-home" onclick="goChildTab('scr-child-home')"><span class="ico">🏠</span>الرئيسية</button>
+    <button class="nav-item" data-target="scr-child-stories" onclick="goChildTab('scr-child-stories')"><span class="ico">📖</span>قصصي</button>
+    <button class="nav-item" data-target="scr-child-tasks" onclick="goChildTab('scr-child-tasks')"><span class="ico">✅</span>مهامي</button>
+    <button class="nav-item" data-target="scr-child-achievements" onclick="goChildTab('scr-child-achievements')"><span class="ico">🏆</span>إنجازاتي</button>
+    <button class="nav-item" data-target="scr-child-settings" onclick="goChildTab('scr-child-settings')"><span class="ico">⚙️</span>الإعدادات</button>
+  </nav>
+
+  <!-- PARENT BOTTOM NAV -->
+  <nav class="bottom-nav" id="nav-parent">
+    <button class="nav-item active" data-target="scr-parent-home" onclick="goParentTab('scr-parent-home')"><span class="ico">🏠</span>الرئيسية</button>
+    <button class="nav-item" data-target="scr-parent-reports" onclick="goParentTab('scr-parent-reports')"><span class="ico">📊</span>التقارير</button>
+    <button class="nav-item" data-target="scr-parent-tasks" onclick="goParentTab('scr-parent-tasks')"><span class="nav-dot show" id="parent-task-dot"></span><span class="ico">✅</span>المهام</button>
+    <button class="nav-item" data-target="scr-parent-guidance" onclick="goParentTab('scr-parent-guidance')"><span class="ico">💡</span>التوجيه</button>
+    <button class="nav-item" data-target="scr-parent-settings" onclick="goParentTab('scr-parent-settings')"><span class="ico">⚙️</span>الإعدادات</button>
+  </nav>
+
+</div>
+
+<script>
+  let points = 120;
+  let tasks = [
+    { id: 1, sender: 'مهمة من ماما:', title: 'قراءة صفحتين قبل النوم', pts: 20, status: 'waiting_parent', color: 'c-coral', letter: 'م' },
+    { id: 2, sender: 'مهمة من بابا:', title: 'ساعة بدون شاشات بعد العصر', pts: 30, status: 'waiting_parent', color: 'c-sage', letter: 'ب' },
+    { id: 3, sender: 'مهمة عائلية:', title: 'مساعدة في المنزل', pts: 25, status: 'pending', color: 'c-soft', letter: 'أ' }
+  ];
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function updatePointsUI() {
+    document.querySelectorAll('.js-points').forEach(el => el.textContent = points);
+    const pct = Math.min(100, Math.round((points / 160) * 100));
+    const bar = document.getElementById('ach-progress');
+    if (bar) bar.style.width = pct + '%';
+  }
+
+  function addPoints(amount, message) {
+    points += amount;
+    updatePointsUI();
+    toast(message);
+  }
+
+  function redeemReward() {
+    if (points >= 100) {
+      points -= 100;
+      updatePointsUI();
+      toast('تم استبدال 100 نقطة بوقت لعب إضافي (30 دقيقة)!');
+    } else {
+      toast('تحتاج إلى 100 نقطة على الأقل للاستبدال');
+    }
+  }
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-child').classList.remove('show');
+    document.getElementById('nav-parent').classList.remove('show');
+  }
+
+  function startChild() {
+    const nameInput = document.getElementById('child-name-input');
+    if (nameInput && nameInput.value.trim()) {
+      const n = nameInput.value.trim();
+      document.getElementById('child-name-top').textContent = n;
+      document.getElementById('child-avatar-top').textContent = n[0];
+    }
+    goChildTab('scr-child-home');
+  }
+
+  function startParent() {
+    goParentTab('scr-parent-home');
+  }
+
+  function goChildTab(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-parent').classList.remove('show');
+    const nav = document.getElementById('nav-child');
+    nav.classList.add('show');
+    nav.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === id);
+    });
+    renderTasks();
+  }
+
+  function goParentTab(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-child').classList.remove('show');
+    const nav = document.getElementById('nav-parent');
+    nav.classList.add('show');
+    nav.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === id);
+    });
+    renderTasks();
+  }
+
+  function selectGender(g) {
+    document.getElementById('gender-boy').className = g === 'boy' ? 'chip active-sage' : 'chip';
+    document.getElementById('gender-girl').className = g === 'girl' ? 'chip active-coral' : 'chip';
+  }
+
+  function selectAge(el) {
+    el.parentElement.querySelectorAll('.age-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function toggleSingleChip(el, type) {
+    const cls = type === 'coral' ? 'active-coral' : 'active-sage';
+    el.parentElement.querySelectorAll('.chip').forEach(b => b.classList.remove('active-coral', 'active-sage'));
+    el.classList.add(cls);
+  }
+
+  function pickAvatar(el) {
+    el.parentElement.querySelectorAll('.member-circle').forEach(c => c.style.borderColor = '#fff');
+    el.style.borderColor = '#5B7F6E';
+  }
+
+  function switchMediaTab(tab) {
+    const isStories = tab === 'stories';
+    document.getElementById('tab-stories').style.display = isStories ? 'block' : 'none';
+    document.getElementById('tab-games').style.display = isStories ? 'none' : 'block';
+    document.getElementById('seg-stories').classList.toggle('active', isStories);
+    document.getElementById('seg-games').classList.toggle('active', !isStories);
+  }
+
+  function markTaskDone(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t || t.status !== 'pending') return;
+    t.status = 'waiting_parent';
+    renderTasks();
+    toast('أحسنت! تم إرسال إشعار لطيف لماما وبابا لتأكيد الإنجاز');
+  }
+
+  function approveTask(id) {
+    const t = tasks.find(x => x.id === id);
+    if (!t || t.status !== 'waiting_parent') return;
+    t.status = 'approved';
+    points += t.pts;
+    updatePointsUI();
+    renderTasks();
+    toast(`تم تأكيد الإنجاز وإضافة +${t.pts} نقطة وعي لسارة!`);
+  }
+
+  function addNewTask() {
+    const inp = document.getElementById('new-task-input');
+    const title = inp.value.trim();
+    if (!title) return toast('اكتبي عنوان المهمة أولا');
+    tasks.unshift({
+      id: Date.now(),
+      sender: 'مهمة من ماما:',
+      title,
+      pts: 20,
+      status: 'pending',
+      color: 'c-coral',
+      letter: 'م'
+    });
+    inp.value = '';
+    renderTasks();
+    toast('تم إرسال المهمة الجديدة إلى شاشة سارة!');
+  }
+
+  function renderTasks() {
+    const childList = document.getElementById('child-tasks-list');
+    if (childList) {
+      childList.innerHTML = tasks.map(t => `
+        <div class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="member-circle ${t.color}" style="width:38px; height:38px; font-size:14px; margin:0;">${t.letter}</div>
+              <div>
+                <p class="tiny" style="text-align:right;">${t.sender}</p>
+                <h3>${t.title}</h3>
+              </div>
+            </div>
+            <span class="pts-tag">+${t.pts} نقطة</span>
+          </div>
+          ${t.status === 'pending'
+            ? `<button class="btn btn-coral btn-sm" style="width:100%;" onclick="markTaskDone(${t.id})">أنجزتها! ✨</button>`
+            : t.status === 'waiting_parent'
+              ? `<div class="card-soft" style="padding:9px; border-radius:10px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted);">بانتظار تصفيق ماما / بابا لك</div>`
+              : `<div class="card-sage" style="padding:9px; border-radius:10px; text-align:center; font-size:12px; font-weight:700; color:var(--sage-dark);">✓ تم التأكيد وحصلت على +${t.pts} نقطة!</div>`
+          }
+        </div>
+      `).join('');
+    }
+
+    const parentList = document.getElementById('parent-requests-list');
+    const waiting = tasks.filter(t => t.status === 'waiting_parent');
+    const dot = document.getElementById('parent-task-dot');
+    if (dot) dot.classList.toggle('show', waiting.length > 0);
+
+    if (parentList) {
+      parentList.innerHTML = waiting.length === 0
+        ? `<div class="card card-sage" style="text-align:center;"><p class="sub" style="color:var(--sage-dark); font-weight:700;">لا توجد طلبات تأكيد معلقة حاليا ✓</p></div>`
+        : waiting.map(t => `
+          <div class="card card-coral">
+            <p class="sub" style="color:var(--text); margin-bottom:6px;">
+              طفلتك: <strong>سارة</strong> تطلب تأكيد إنجاز مهمة: <strong>${t.title}</strong> (+${t.pts} نقطة وعي)
+            </p>
+            <div class="grid-2" style="margin-bottom:0;">
+              <button class="btn btn-sage btn-sm" style="width:100%;" onclick="approveTask(${t.id})">نعم، أحسنت! 👍</button>
+              <button class="btn btn-soft btn-sm" style="width:100%;" onclick="toast('سيتم تذكيرك لاحقا')">تذكير لاحقا</button>
+            </div>
+          </div>
+        `).join('');
+    }
+  }
+
+  renderTasks();
+  updatePointsUI();
+</script>
+</body>
+</html>
